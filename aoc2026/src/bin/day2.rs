@@ -5,12 +5,8 @@ fn part1(input: &[u8]) -> u64 {
 
     for ch in input {
         let next_color = roygbv_indx(*ch);
-        let travaled = next_color - current_color;
-        if travaled > 0 {
-            distance += travaled;
-        } else {
-            distance += 6 + travaled
-        }
+        let traveled = next_color - current_color;
+        distance += (traveled - 1).rem_euclid(6) + 1;
         current_color = next_color;
     }
 
@@ -32,12 +28,8 @@ fn part2(input: &[u8]) -> u64 {
     let mut distance: i64 = r_count as i64 * 6;
 
     for next_color in input {
-        let travaled = next_color - current_color;
-        if travaled > 0 {
-            distance += travaled;
-        } else {
-            distance += 6 + travaled
-        }
+        let traveled = next_color - current_color;
+        distance += (traveled - 1).rem_euclid(6) + 1;
         current_color = next_color;
     }
 
