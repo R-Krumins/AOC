@@ -6,4 +6,5 @@ target/
 
 # ingnore puzzle inputs
 *.txt
+input/
 .idea/
