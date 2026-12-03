@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Cell {
     Tree,
@@ -26,7 +24,7 @@ fn part1(input: &[u8]) -> u64 {
     }
 
     let mut square_count = 0u64;
-    let is_tree = |x: usize, y: usize| forest[y * height + x] == Cell::Tree;
+    let is_tree = |x: usize, y: usize| forest[y * width + x] == Cell::Tree;
     for y in 0..height {
         for x in 0..width {
             if is_tree(x, y) {
@@ -48,8 +46,6 @@ fn part1(input: &[u8]) -> u64 {
     square_count
 }
 
-type Square = [(usize, usize); 4];
-
 fn part2(input: &[u8]) -> u64 {
     let height = input.iter().filter(|&&b| b == b'\n').count();
     let width = input
@@ -69,8 +65,8 @@ fn part2(input: &[u8]) -> u64 {
         i += 1;
     }
 
-    let mut squares: HashSet<Square> = HashSet::new();
-    let is_tree = |x, y| forest.get(y * height + x) == Some(&Cell::Tree);
+    let mut square_count = 0u64;
+    let is_tree = |x, y| forest.get(y * width + x) == Some(&Cell::Tree);
     for y in 0..height {
         for x in 0..width {
             if is_tree(x, y) {
@@ -79,7 +75,7 @@ fn part2(input: &[u8]) -> u64 {
                         if x.checked_sub(dy).is_none() {
                             continue;
                         }
-                        let mut points = [
+                        let points = [
                             (x, y),
                             (x + dx, y + dy),
                             (x + dx - dy, y + dy + dx),
@@ -87,8 +83,7 @@ fn part2(input: &[u8]) -> u64 {
                         ];
 
                         if points.iter().all(|(x, y)| is_tree(*x, *y)) {
-                            points.sort_unstable();
-                            squares.insert(points);
+                            square_count += 1;
                         }
                     }
                 }
@@ -96,7 +91,7 @@ fn part2(input: &[u8]) -> u64 {
         }
     }
 
-    squares.len() as u64
+    square_count
 }
 
 fn main() {
